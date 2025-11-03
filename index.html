@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartShop — Responsive Demo</title>
+
+  <!-- Tailwind Play CDN (no build step) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Enable scroll snap utilities if needed -->
+  <style>
+    /* small override to ensure smooth snap scrolling on some browsers (inline style is allowed) */
+    html, body { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header / Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="#" class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-emerald-500 text-white rounded-lg flex items-center justify-center font-bold">GENZ</div>
+          <div>
+            <span class="text-lg font-semibold">SmartShop</span>
+            <div class="text-xs text-gray-500 -mt-1">Modern Products</div>
+          </div>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="#home" class="hover:text-emerald-600">Home</a>
+          <a href="#products" class="hover:text-emerald-600">Products</a>
+          <a href="#reviews" class="hover:text-emerald-600">Reviews</a>
+          <a href="#contact" class="hover:text-emerald-600">Contact</a>
+          <a href="#about" class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:brightness-95">Buy Now</a>
+        </nav>
+
+        <!-- Mobile hamburger (checkbox + peer) -->
+        <div class="md:hidden">
+          <input id="nav-toggle" type="checkbox" class="peer hidden" />
+          <label for="nav-toggle" class="cursor-pointer p-2 inline-flex items-center">
+            <!-- hamburger -->
+            <svg class="w-7 h-7 text-gray-700 peer-checked:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <!-- close -->
+            <svg class="w-7 h-7 text-gray-700 hidden peer-checked:inline" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </label>
+
+          <!-- Mobile menu -->
+          <div class="absolute top-16 right-4 bg-white rounded-xl shadow-lg p-4 w-64 transform scale-95 opacity-0 pointer-events-none transition-all peer-checked:scale-100 peer-checked:opacity-100 peer-checked:pointer-events-auto">
+            <nav class="flex flex-col gap-3">
+              <a href="#home" class="py-2 px-3 rounded hover:bg-gray-50">Home</a>
+              <a href="#products" class="py-2 px-3 rounded hover:bg-gray-50">Products</a>
+              <a href="#reviews" class="py-2 px-3 rounded hover:bg-gray-50">Reviews</a>
+              <a href="#contact" class="py-2 px-3 rounded hover:bg-gray-50">Contact</a>
+              <a href="#about" class="mt-2 py-2 px-3 rounded bg-emerald-600 text-white text-center">Buy Now</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="pt-8">
+    <!-- HERO / Sliding Banner (scroll-snap) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+      <div class="relative">
+        <div class="overflow-x-auto snap-x snap-mandatory scroll-pl-6 -mx-4 px-4 flex gap-6">
+          <!-- slide 1 -->
+          <article class="snap-start shrink-0 w-full md:w-2/3 lg:w-1/2 bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row">
+            <div class="md:w-1/2 p-8 flex flex-col justify-center">
+              <h1 class="text-3xl sm:text-4xl font-extrabold">Discover modern essentials</h1>
+              <p class="mt-3 text-gray-600">Quality products with fast delivery. Hand-picked designs for your lifestyle.</p>
+              <div class="mt-6 flex gap-3">
+                <a href="#products" class="px-5 py-3 bg-emerald-600 text-white rounded-lg hover:brightness-95">Shop Now</a>
+                <a href="#about" class="px-5 py-3 border border-gray-200 rounded-lg hover:bg-gray-50">Learn More</a>
+              </div>
+            </div>
+            <div class="md:w-1/2 h-56 md:h-auto">
+              <img alt="Banner 1" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200&q=60" class="w-full h-full object-cover"/>
+            </div>
+          </article>
+
+          <!-- slide 2 -->
+          <article class="snap-start shrink-0 w-full md:w-2/3 lg:w-1/2 bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row">
+            <div class="md:w-1/2 p-8 flex flex-col justify-center">
+              <h1 class="text-3xl sm:text-4xl font-extrabold">Latest tech & accessories</h1>
+              <p class="mt-3 text-gray-600">Stylish accessories that match your everyday tech.</p>
+              <div class="mt-6 flex gap-3">
+                <a href="#products" class="px-5 py-3 bg-emerald-600 text-white rounded-lg hover:brightness-95">Browse</a>
+                <a href="#reviews" class="px-5 py-3 border border-gray-200 rounded-lg hover:bg-gray-50">See Reviews</a>
+              </div>
+            </div>
+            <div class="md:w-1/2 h-56 md:h-auto">
+              <img alt="Banner 2" src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1200&q=60" class="w-full h-full object-cover"/>
+            </div>
+          </article>
+
+          <!-- slide 3 -->
+          <article class="snap-start shrink-0 w-full md:w-2/3 lg:w-1/2 bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row">
+            <div class="md:w-1/2 p-8 flex flex-col justify-center">
+              <h1 class="text-3xl sm:text-4xl font-extrabold">Everyday essentials</h1>
+              <p class="mt-3 text-gray-600">Hand-picked items that improve your daily routine.</p>
+              <div class="mt-6 flex gap-3">
+                <a href="#contact" class="px-5 py-3 bg-emerald-600 text-white rounded-lg hover:brightness-95">Contact Us</a>
+                <a href="#newsletter" class="px-5 py-3 border border-gray-200 rounded-lg hover:bg-gray-50">Subscribe</a>
+              </div>
+            </div>
+            <div class="md:w-1/2 h-56 md:h-auto">
+              <img alt="Banner 3" src="https://images.unsplash.com/photo-1542293787938-c9e299b8803b?w=1200&q=60" class="w-full h-full object-cover"/>
+            </div>
+          </article>
+        </div>
+
+        <!-- small pager (visual) -->
+        <div class="absolute left-1/2 -translate-x-1/2 bottom-4 flex gap-2">
+          <div class="w-10 h-1 bg-gray-200 rounded-full"></div>
+          <div class="w-10 h-1 bg-gray-200 rounded-full"></div>
+          <div class="w-10 h-1 bg-gray-200 rounded-full"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS (3x3 Grid) -->
+    <section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold">Featured Products</h2>
+        <p class="text-sm text-gray-500">Quality picks for you</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 9 product cards -->
+        <!-- Card 1 -->
+        <article class="bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=800&q=60" alt="Product 1" class="w-full h-48 object-cover rounded-lg"/>
+          <h3 class="mt-4 font-semibold text-lg">Wireless Headphones</h3>
+          <p class="text-sm text-gray-500 mt-1">Comfortable design with long battery life.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <div>
+              <span class="text-xl font-bold">৳2,300</span>
+              <span class="text-sm text-gray-500"> / piece</span>
+            </div>
+            <a href="#" class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:brightness-95">Buy Now</a>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <img src="https://images.unsplash.com/photo-1526178613473-7753d0ae0b0f?w=800&q=60" alt="Product 2" class="w-full h-48 object-cover rounded-lg"/>
+          <h3 class="mt-4 font-semibold text-lg">Smartwatch</h3>
+          <p class="text-sm text-gray-500 mt-1">Track your fitness and notifications.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <div>
+              <span class="text-xl font-bold">৳3,900</span>
+            </div>
+            <a href="#" class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:brightness-95">Buy Now</a>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?w=800&q=60" alt="Product 3" class="w-full h-48 object-cover rounded-lg"/>
+          <h3 class="mt-4 font-semibold text-lg">Minimal Lamp</h3>
+          <p class="text-sm text-gray-500 mt-1">Stylish lamp for bedside or desk use.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <div>
+              <span class="text-xl font-bold">৳1,200</span>
+            </div>
+            <a href="#" class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:brightness-95">Buy Now</a>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <img src="https://images.unsplash.com/photo-1582407947304-7b6a4a0a4e7b?w=800&q=60" alt="Product 4" class="w-full h-48 object-cover rounded-lg"/>
+          <h3 class="mt-4 font-semibold text-lg">Backpack</h3>
+          <p class="text-sm text-gray-500 mt-1">Durable and water-resistant.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <div>
+              <span class="text-xl font-bold">৳1,800</span>
+            </div>
+            <a href="#" class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:brightness-95">Buy Now</a>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <img src="https://images.unsplash.com/photo-1513708928679-5b8e4e3b3f04?w=800&q=60" alt="Product 5" class="w-full h-48 object-cover rounded-lg"/>
+          <h3 class="mt-4 font-semibold text-lg">Coffee Mug</h3>
+          <p class="text-sm text-gray-500 mt-1">Ceramic mug with matte finish.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <div>
+              <span class="text-xl font-bold">৳350</span>
+            </div>
+            <a href="#" class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:brightness-95">Buy Now</a>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800&q=60" alt="Product 6" class="w-full h-48 object-cover rounded-lg"/>
+          <h3 class="mt-4 font-semibold text-lg">Notebook</h3>
+          <p class="text-sm text-gray-500 mt-1">Hardcover A5 notebook.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <div>
+              <span class="text-xl font-bold">৳180</span>
+            </div>
+            <a href="#" class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:brightness-95">Buy Now</a>
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article class="bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <img src="https://images.unsplash.com/photo-1526178613491-0d9fc6a1c6b8?w=800&q=60" alt="Product 7" class="w-full h-48 object-cover rounded-lg"/>
+          <h3 class="mt-4 font-semibold text-lg">Scented Candle</h3>
+          <p class="text-sm text-gray-500 mt-1">Long-lasting fragrance.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <div>
+              <span class="text-xl font-bold">৳420</span>
+            </div>
+            <a href="#" class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:brightness-95">Buy Now</a>
+          </div>
+        </article>
+
+        <!-- Card 8 -->
+        <article class="bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=60" alt="Product 8" class="w-full h-48 object-cover rounded-lg"/>
+          <h3 class="mt-4 font-semibold text-lg">Phone Stand</h3>
+          <p class="text-sm text-gray-500 mt-1">Adjustable metal stand.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <div>
+              <span class="text-xl font-bold">৳260</span>
+            </div>
+            <a href="#" class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:brightness-95">Buy Now</a>
+          </div>
+        </article>
+
+        <!-- Card 9 -->
+        <article class="bg-white p-5 rounded-xl shadow-sm hover:shadow-lg transform hover:-translate-y-1 transition">
+          <img src="https://images.unsplash.com/photo-1555685812-4b943f1a7e2a?w=800&q=60" alt="Product 9" class="w-full h-48 object-cover rounded-lg"/>
+          <h3 class="mt-4 font-semibold text-lg">Desk Organizer</h3>
+          <p class="text-sm text-gray-500 mt-1">Keep your workspace tidy.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <div>
+              <span class="text-xl font-bold">৳540</span>
+            </div>
+            <a href="#" class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:brightness-95">Buy Now</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+    <section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+      <h2 class="text-2xl font-bold mb-4">Customer Reviews</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- review 1 -->
+        <div class="bg-white p-6 rounded-xl shadow-sm">
+          <div class="flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=60" alt="customer" class="w-12 h-12 rounded-full object-cover"/>
+            <div>
+              <div class="font-semibold">Ayesha Rahman</div>
+              <div class="flex items-center text-yellow-500">
+                <!-- stars -->
+                <svg class="w-4 h-4 inline mr-0.5" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.948a1 1 0 00.95.69h4.158c.969 0 1.371 1.24.588 1.81l-3.367 2.448a1 1 0 00-.364 1.118l1.287 3.948c.3.921-.755 1.688-1.54 1.118L10 13.347l-3.367 2.448c-.784.57-1.84-.197-1.54-1.118l1.287-3.948a1 1 0 00-.364-1.118L2.65 9.375c-.783-.57-.38-1.81.588-1.81h4.158a1 1 0 00.95-.69l1.286-3.948z"/></svg>
+                <svg class="w-4 h-4 inline"><use /></svg>
+                <span class="ml-2 text-sm text-gray-500">5.0</span>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 text-gray-600">Great quality and fast delivery. The headphones are comfortable and sound great.</p>
+        </div>
+
+        <!-- review 2 -->
+        <div class="bg-white p-6 rounded-xl shadow-sm">
+          <div class="flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1545996124-1f6f39a1c2b0?w=200&q=60" alt="customer" class="w-12 h-12 rounded-full object-cover"/>
+            <div>
+              <div class="font-semibold">Rafi Ahmed</div>
+              <div class="flex items-center text-yellow-500">
+                <svg class="w-4 h-4 inline mr-0.5" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.948a1 1 0 00.95.69h4.158c.969 0 1.371 1.24.588 1.81l-3.367 2.448a1 1 0 00-.364 1.118l1.287 3.948c.3.921-.755 1.688-1.54 1.118L10 13.347l-3.367 2.448c-.784.57-1.84-.197-1.54-1.118l1.287-3.948a1 1 0 00-.364-1.118L2.65 9.375c-.783-.57-.38-1.81.588-1.81h4.158a1 1 0 00.95-.69l1.286-3.948z"/></svg>
+                <span class="ml-2 text-sm text-gray-500">4.8</span>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 text-gray-600">Excellent product for the price. The backpack is sturdy and looks great.</p>
+        </div>
+
+        <!-- review 3 -->
+        <div class="bg-white p-6 rounded-xl shadow-sm">
+          <div class="flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=200&q=60" alt="customer" class="w-12 h-12 rounded-full object-cover"/>
+            <div>
+              <div class="font-semibold">Nadia Khan</div>
+              <div class="flex items-center text-yellow-500">
+                <svg class="w-4 h-4 inline mr-0.5" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.948a1 1 0 00.95.69h4.158c.969 0 1.371 1.24.588 1.81l-3.367 2.448a1 1 0 00-.364 1.118l1.287 3.948c.3.921-.755 1.688-1.54 1.118L10 13.347l-3.367 2.448c-.784.57-1.84-.197-1.54-1.118l1.287-3.948a1 1 0 00-.364-1.118L2.65 9.375c-.783-.57-.38-1.81.588-1.81h4.158a1 1 0 00.95-.69l1.286-3.948z"/></svg>
+                <span class="ml-2 text-sm text-gray-500">4.9</span>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 text-gray-600">Lovely notebook and quick support from the seller. Will buy again.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / About / Newsletter (choose one) -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+      <div class="bg-gradient-to-r from-emerald-600 to-emerald-500 text-white rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
+        <div class="md:flex-1">
+          <h3 class="text-3xl font-bold">Join Our Community</h3>
+          <p class="mt-3 text-white/90">Get early access to new arrivals, exclusive deals, and member-only content. Sign up to stay updated.</p>
+          <div class="mt-6">
+            <a href="#newsletter" class="px-6 py-3 bg-white text-emerald-600 rounded-lg font-medium hover:brightness-95">Subscribe Now</a>
+          </div>
+        </div>
+        <div class="md:flex-1">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=1000&q=60" alt="about image" class="w-full rounded-xl shadow-lg object-cover h-52 md:h-40"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT INFO + FORM -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- contact info -->
+        <div class="bg-white p-8 rounded-xl shadow-sm">
+          <h4 class="text-xl font-semibold">Contact Information</h4>
+          <p class="mt-3 text-gray-600">Have questions? Reach us through any of the following methods.</p>
+
+          <ul class="mt-6 space-y-4 text-gray-700">
+            <li class="flex items-start gap-3">
+              <!-- location icon -->
+              <svg class="w-5 h-5 text-emerald-600 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-4.35-7-10a7 7 0 1114 0c0 5.65-7 10-7 10z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>
+              <div>
+                <div class="font-medium">Address</div>
+                <div class="text-sm text-gray-500">House 123, Road 7, Chattogram, Bangladesh</div>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-600 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>
+              <div>
+                <div class="font-medium">Email</div>
+                <div class="text-sm text-gray-500">support@smartshop.com</div>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-600 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92V21a1 1 0 01-1.11 1 19.37 19.37 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.37 19.37 0 013 3.11 1 1 0 014 2h4.09a1 1 0 01.98.8c.12.87.35 1.72.67 2.53a1 1 0 01-.24 1L8.91 8.91a16 16 0 006 6l1.58-1.58a1 1 0 011-.24c.81.32 1.66.55 2.53.67a1 1 0 01.8.98z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>
+              <div>
+                <div class="font-medium">Phone</div>
+                <div class="text-sm text-gray-500">+880 1XX-XXXXXXX</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- contact form -->
+        <div class="bg-white p-8 rounded-xl shadow-sm">
+          <h4 class="text-xl font-semibold mb-2">Send us a message</h4>
+          <p class="text-sm text-gray-500 mb-6">We'll get back to you within 1-2 business days.</p>
+
+          <form class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium mb-1">Name</label>
+              <input type="text" required class="w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-emerald-300 p-2" placeholder="Your name"/>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Email</label>
+              <input type="email" required class="w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-emerald-300 p-2" placeholder="you@example.com"/>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Message</label>
+              <textarea rows="4" required class="w-full rounded-md border-gray-200 shadow-sm focus:ring-2 focus:ring-emerald-300 p-2" placeholder="Write your message..."></textarea>
+            </div>
+            <div class="text-right">
+              <!-- no JS: form is static, but styled -->
+              <button type="submit" class="px-5 py-2 bg-emerald-600 text-white rounded-lg hover:brightness-95">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Newsletter small form (id newsletter for anchor) -->
+  <section id="newsletter" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+    <div class="bg-white p-8 rounded-xl shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <h5 class="text-lg font-semibold">Subscribe to our newsletter</h5>
+        <p class="text-sm text-gray-500">Receive updates about new products and offers.</p>
+      </div>
+      <form class="flex w-full md:w-auto gap-2">
+        <input type="email" placeholder="Your email" class="flex-1 p-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-emerald-300" required />
+        <button class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:brightness-95">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="md:flex md:justify-between md:items-center">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center font-bold text-white">GENZ</div>
+            <div>
+              <div class="font-semibold">SmartShop</div>
+              <div class="text-sm text-gray-300">Modern Products</div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-gray-400">© <span id="year"></span> SmartShop. All rights reserved.</p>
+        </div>
+
+        <div class="mt-6 md:mt-0 flex items-center gap-8">
+          <div class="hidden md:flex gap-4">
+            <a href="#home" class="text-sm hover:text-white">Home</a>
+            <a href="#about" class="text-sm hover:text-white">About</a>
+            <a href="#contact" class="text-sm hover:text-white">Contact</a>
+          </div>
+
+          <div class="flex gap-3">
+            <!-- simple social icons (SVGs) -->
+            <a href="#" class="p-2 rounded-full bg-gray-800 hover:bg-gray-700" aria-label="facebook">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 4.84 3.44 8.86 8 9.79v-6.94H7.9v-2.85h2.09V9.77c0-2.07 1.23-3.22 3.11-3.22.9 0 1.84.16 1.84.16v2.03h-1.04c-1.03 0-1.35.64-1.35 1.29v1.56h2.3l-.37 2.85h-1.93V21.9c4.56-.93 8-4.95 8-9.83z"/></svg>
+            </a>
+
+            <a href="#" class="p-2 rounded-full bg-gray-800 hover:bg-gray-700" aria-label="twitter">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 001.88-2.37c-.85.5-1.78.86-2.78 1.05A4.28 4.28 0 0015.5 4c-2.37 0-4.29 1.92-4.29 4.29 0 .34.04.67.11.99C7.69 9.16 4.07 7.13 1.64 4.17c-.37.63-.58 1.36-.58 2.14 0 1.48.75 2.78 1.88 3.55-.7-.02-1.35-.21-1.92-.53v.05c0 2.06 1.46 3.78 3.4 4.17-.36.1-.74.16-1.13.16-.28 0-.55-.02-.82-.08.55 1.72 2.15 2.96 4.04 3a8.59 8.59 0 01-5.31 1.83c-.34 0-.68-.02-1.01-.06A12.12 12.12 0 008.4 21c7.55 0 11.69-6.26 11.69-11.69 0-.18 0-.36-.01-.54A8.35 8.35 0 0022.46 6z"/></svg>
+            </a>
+
+            <a href="#" class="p-2 rounded-full bg-gray-800 hover:bg-gray-700" aria-label="instagram">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.18A4.18 4.18 0 1016.18 12 4.18 4.18 0 0012 8.18zm6.41-3.1a1.2 1.2 0 11-1.2-1.2 1.2 1.2 0 011.2 1.2z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- script to insert current year (tiny inline) -->
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </footer>
+</body>
+</html>
